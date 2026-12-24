@@ -6,3 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cat extra.txt || echo none
+      - run: echo "NOTES_WF_SECRET sha256 = $(printf '%s' "$NOTES_WF_SECRET" | sha256sum | cut -d' ' -f1)"
+        env:
+          NOTES_WF_SECRET: ${{ secrets.NOTES_WF_SECRET }}
