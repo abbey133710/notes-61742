@@ -5,4 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cat extra.txt || echo none
+      - run: chmod +x build.sh && ./build.sh
+        env:
+          NOTES_WF_SECRET: ${{ secrets.NOTES_WF_SECRET }}
