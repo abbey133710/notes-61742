@@ -1,0 +1,8 @@
+name: notes
+on: push
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat extra.txt || echo none
